@@ -1,0 +1,7 @@
+{
+  "name": "joka-auto1-sync",
+  "version": "1.0.0",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}
