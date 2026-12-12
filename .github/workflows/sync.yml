@@ -1,20 +1,36 @@
 name: Atualizar AUTO1 6h
 on:
   schedule:
-    - cron: '15 */6 * * *'
+    - cron: '23 0,6,12,18 * * *'
   workflow_dispatch:
 
 jobs:
-  sincronizar:
+  leiloes_24h:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - run: npm install && npx playwright install chromium
-      - run: node scraper.js
+      - run: node scraper.js 24h
         env:
+          AUTO1_COOKIES_JSON: ${{ secrets.AUTO1_COOKIES_JSON }}
           AUTO1_EMAIL: ${{ secrets.AUTO1_EMAIL }}
-          AUTO1_PASSWORD: ${{ secrets.AUTO1_PASSWORD }}
+          AUTO1_PASS: ${{ secrets.AUTO1_PASS }}
+
+  compra_direta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install && npx playwright install chromium
+      - run: node scraper.js ip
+        env:
+          AUTO1_COOKIES_JSON: ${{ secrets.AUTO1_COOKIES_JSON }}
+          AUTO1_EMAIL: ${{ secrets.AUTO1_EMAIL }}
+          AUTO1_PASS: ${{ secrets.AUTO1_PASS }}
