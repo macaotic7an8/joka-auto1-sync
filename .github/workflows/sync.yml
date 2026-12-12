@@ -1,0 +1,20 @@
+name: Atualizar AUTO1 6h
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install && npx playwright install chromium
+      - run: node scraper.js
+        env:
+          AUTO1_EMAIL: ${{ secrets.AUTO1_EMAIL }}
+          AUTO1_PASSWORD: ${{ secrets.AUTO1_PASSWORD }}
